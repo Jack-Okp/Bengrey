@@ -1,0 +1,258 @@
+<title>Ben-Grey Royal Consults</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap">
+<style>
+/* Layout: plain white business site. Header, hero (text + port illustration), why-us list, services as a ruled list, process with haulage illustration, consultation form with documents illustration, contact. */
+:root {
+  --bg: #ffffff;
+  --panel: #f3f5f9;
+  --ink: #0b1e3f;
+  --muted: #4a5878;
+  --line: #d6dce9;
+  --navy: #0b1e3f;
+  --gold: #d9a93a;
+  --gold-text: #8a6410;
+  --wa: #1fa855;
+  --font: "Libre Franklin", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 90px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3, p, ul, ol, dl { margin: 0; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.small { font-size: .88rem; color: var(--muted); }
+.kicker { font-size: .85rem; font-weight: 600; color: var(--gold-text); margin-bottom: 8px; }
+.muted { color: var(--muted); }
+
+header.top { display: flex; align-items: center; gap: 12px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.logo { width: 38px; height: 38px; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; border-radius: 3px; flex: none; }
+.name { font-weight: 800; font-size: 1.1rem; line-height: 1.15; }
+.name span { display: block; font-weight: 500; font-size: .78rem; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; font: 600 1rem var(--font); text-decoration: none; border: 2px solid transparent; border-radius: 4px; cursor: pointer; min-height: 50px; }
+.btn svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-outline { border-color: var(--navy); color: var(--navy); background: #fff; }
+.btn:hover { filter: brightness(.95); }
+
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; padding-block: 48px 56px; align-items: center; }
+.hero > * { min-width: 0; }
+.hero p.lead { margin-top: 18px; color: var(--muted); font-size: 1.1rem; max-width: 32em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.facts { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 6px; font-weight: 500; }
+.facts li::before { content: "✓"; color: var(--gold-text); font-weight: 800; margin-right: 10px; }
+figure { margin: 0; }
+figure img, figure svg { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.intro { max-width: 36em; margin-bottom: 28px; }
+.intro p { margin-top: 10px; color: var(--muted); }
+
+.why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.why > div { min-width: 0; }
+.why p { margin-top: 6px; color: var(--muted); font-size: .98rem; }
+
+.svc-list { border-top: 1px solid var(--line); }
+.svc { display: grid; grid-template-columns: 220px 1fr; gap: 8px 28px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.svc > * { min-width: 0; }
+.svc p { color: var(--muted); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.two > * { min-width: 0; }
+.steps { list-style: none; padding: 0; display: grid; gap: 18px; margin-top: 4px; }
+.steps li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; }
+.steps b { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: .95rem; }
+.steps p { color: var(--muted); font-size: .98rem; }
+.places { margin-top: 22px; font-weight: 500; }
+
+.formbox { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 26px; }
+form { display: grid; gap: 14px; margin-top: 16px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+input, select { width: 100%; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #b9c2d6; padding: 12px; border-radius: 4px; }
+#formMsg { font-size: .95rem; min-height: 1.2em; color: var(--ink); }
+#formMsg a { color: var(--wa); font-weight: 600; }
+
+dl { display: grid; gap: 16px; }
+dt { font-size: .82rem; font-weight: 600; color: var(--gold-text); }
+dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+footer { padding-block: 24px; border-top: 1px solid var(--line); }
+
+.float { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; box-shadow: 0 6px 20px rgba(11,30,63,.3); border-radius: 999px; padding-inline: 20px; }
+
+@media (max-width: 860px) {
+  .hero, .two { grid-template-columns: 1fr; }
+  .why { grid-template-columns: 1fr 1fr; }
+  .svc { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .why { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .float { width: auto; }
+  .formbox { padding: 20px; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">BG</div>
+    <div class="name">Ben-Grey Royal Consults Limited<span>Clearing &amp; forwarding · Apapa, Lagos</span></div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="kicker">Form M · SONCAP · PAAR · Clearing · Haulage</p>
+        <h1>We clear your cargo fast, and tell you the full cost upfront.</h1>
+        <p class="lead">Ben-Grey Royal Consults has 14 years of experience clearing goods through the Nigerian ports. You get updates on WhatsApp at any hour, and there are no hidden charges.</p>
+        <ul class="facts">
+          <li>Fastest clearance time</li>
+          <li>14 years of expertise</li>
+          <li>24/7 WhatsApp updates</li>
+          <li>No hidden charges</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-wa" id="waHero" href="https://wa.me/2348084426722?text=Hello%20Ben-Grey%20Royal%20Consults%2C%20I%20need%20help%20clearing%20my%20cargo.%20Please%20book%20my%20free%20consultation." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Chat us on WhatsApp</a>
+          <a class="btn btn-outline" href="#consult">Free consultation</a>
+        </div>
+      </div>
+
+      <figure><img src="img/port.jpg" width="1200" height="800" alt="Shipping containers stacked at a busy port with cranes and cargo ships" fetchpriority="high"></figure>
+    </div>
+
+    <section id="why">
+      <div class="intro">
+        <h2>What you get when you work with us</h2>
+      </div>
+      <div class="why">
+        <div><h3>Fastest clearance time</h3><p>We prepare your documents early so your cargo does not wait at the port.</p></div>
+        <div><h3>14 years of expertise</h3><p>We know the paperwork, the agencies and the port process.</p></div>
+        <div><h3>24/7 WhatsApp updates</h3><p>Ask about your container any time and get a direct answer.</p></div>
+        <div><h3>No hidden charges</h3><p>You know the full cost before we start.</p></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="intro">
+        <h2>Our services</h2>
+        <p>Everything between your supplier and your warehouse.</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc"><h3>Form M</h3><p>We process your Form M correctly so your import can be approved without delay.</p></div>
+        <div class="svc"><h3>SONCAP</h3><p>SONCAP support for goods that must meet Nigerian standards before they ship.</p></div>
+        <div class="svc"><h3>PAAR</h3><p>Pre-Arrival Assessment Report handled early so clearance is not held up.</p></div>
+        <div class="svc"><h3>Clearing and forwarding</h3><p>We take your cargo through customs and port procedures until it is released.</p></div>
+        <div class="svc"><h3>Haulage and logistics</h3><p>Cleared cargo delivered to your shop, warehouse or site in Lagos, Port Harcourt, Abuja and beyond.</p></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="two">
+        <div>
+          <div class="intro" style="margin-bottom:20px"><h2>How it works</h2></div>
+          <ol class="steps">
+            <li><b>1</b><div><h3>Free consultation</h3><p>Message us on WhatsApp or fill the form. Tell us what you are importing.</p></div></li>
+            <li><b>2</b><div><h3>Documentation</h3><p>We handle Form M, SONCAP and PAAR as your cargo requires.</p></div></li>
+            <li><b>3</b><div><h3>Port clearance</h3><p>We clear your cargo and update you on WhatsApp.</p></div></li>
+            <li><b>4</b><div><h3>Delivery</h3><p>Your goods are hauled to your chosen location.</p></div></li>
+          </ol>
+          <p class="places">Serving Lagos, Port Harcourt, Abuja and the rest of Nigeria.</p>
+        </div>
+        <figure><img src="img/haulage.jpg" width="1152" height="864" alt="A red truck hauling a shipping container on a Lagos road" loading="lazy"><figcaption>Haulage from the port to your door.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="consult">
+      <div class="two">
+        <figure><img src="img/docs.jpg" width="1152" height="864" alt="A staff member checking import documents at a desk" loading="lazy"><figcaption>Form M, SONCAP and PAAR paperwork, handled for you.</figcaption></figure>
+        <div class="formbox">
+          <h2>Get a free consultation</h2>
+          <p class="muted" style="margin-top:8px">Tell us what you are bringing in. We reply on WhatsApp.</p>
+          <form id="leadForm" novalidate>
+            <label for="name">Full name<input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Chinedu Okafor" required></label>
+            <label for="phone">WhatsApp number<input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 08012345678" required></label>
+            <label for="service">What do you need?
+              <select id="service" name="service"><option>Clearing and forwarding</option><option>Form M</option><option>SONCAP</option><option>PAAR</option><option>Haulage and logistics</option><option>More than one of these</option></select>
+            </label>
+            <label for="goods">What are you importing?<input id="goods" name="goods" type="text" placeholder="e.g. 1x40ft container of auto parts" required></label>
+            <label for="city">Delivery location
+              <select id="city" name="city"><option>Lagos</option><option>Port Harcourt</option><option>Abuja</option><option>Other</option></select>
+            </label>
+            <button class="btn btn-gold" type="submit">Send my details</button>
+            <p id="formMsg" role="status" aria-live="polite"></p>
+            <p class="small">Your details open as a ready message in WhatsApp. Tap send to reach us.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="two">
+        <div>
+          <div class="intro"><h2>Contact us</h2><p>The fastest way to reach us is WhatsApp on our main line.</p></div>
+          <div class="cta" style="margin-top:0"><a class="btn btn-wa" id="waContact" href="https://wa.me/2348084426722?text=Hello%20Ben-Grey%20Royal%20Consults%2C%20I%20need%20help%20clearing%20my%20cargo." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Chat us on WhatsApp</a></div>
+        </div>
+        <dl>
+          <div><dt>WhatsApp (main line)</dt><dd>08084426722</dd></div>
+          <div><dt>Other line</dt><dd>08134607241</dd></div>
+          <div><dt>Email</dt><dd>benjaminadudu02@gmail.com</dd></div>
+          <div><dt>Office</dt><dd>Ground Floor, Scorpio Block, Eleganza Plaza, 1 Commercial Road, Apapa, Lagos</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="small">&copy; Ben-Grey Royal Consults Limited. Documentation (Form M, SONCAP, PAAR), clearing and forwarding, haulage and logistics.</footer>
+</div>
+
+<a class="btn btn-wa float" id="waFloat" href="https://wa.me/2348084426722?text=Hello%20Ben-Grey%20Royal%20Consults%2C%20I%20need%20help%20clearing%20my%20cargo." target="_blank" rel="noopener" aria-label="Chat us on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+
+<script>
+(function () {
+  var NUMBER = "2348084426722";
+  var form = document.getElementById("leadForm");
+  var msg = document.getElementById("formMsg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    if (!v("name") || !v("phone") || !v("goods")) {
+      msg.textContent = "Please fill in your name, WhatsApp number and what you are importing.";
+      return;
+    }
+    var text = "Hello Ben-Grey Royal Consults, I would like a free consultation.\n" +
+      "Name: " + v("name") + "\n" +
+      "WhatsApp: " + v("phone") + "\n" +
+      "Service: " + v("service") + "\n" +
+      "Goods: " + v("goods") + "\n" +
+      "Delivery location: " + v("city");
+    var url = "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(text);
+    msg.innerHTML = 'Your message is ready. <a href="' + url + '" target="_blank" rel="noopener">Tap here to open WhatsApp</a>.';
+    if (typeof fbq === "function") { fbq("track", "Lead"); }
+    window.open(url, "_blank");
+  });
+  ["waHero", "waContact", "waFloat"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function () {
+      if (typeof fbq === "function") { fbq("track", "Contact"); }
+    });
+  });
+})();
+</script>
